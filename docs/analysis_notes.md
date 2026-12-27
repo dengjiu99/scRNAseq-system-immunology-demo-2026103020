@@ -41,6 +41,7 @@ percent.mt < 15
 ## Dimensional reduction and clustering parameters
 
 ```text
+Random seed = 123
 Variable genes = 3000
 PCA dimensions = 1:30
 Resolution = 0.5
@@ -62,3 +63,5 @@ These parameters should be adjusted according to species, tissue source, sequenc
 For human data, mitochondrial genes usually start with MT-.
 
 For mouse data, mitochondrial genes usually start with mt-.
+
+The scripts create the required output directories automatically and stop with a clear message if the expected input file is missing.

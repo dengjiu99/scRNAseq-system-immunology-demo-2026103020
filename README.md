@@ -70,6 +70,8 @@ Rscript scripts/01_create_seurat_object.R
 Rscript scripts/02_qc_cluster_marker.R
 ```
 
+The scripts create the expected output directories automatically. A fixed random seed (`set.seed(123)`) is used for the dimensional reduction, clustering and UMAP steps to make the analysis reproducible.
+
 ## Output files
 
 Main output files include:

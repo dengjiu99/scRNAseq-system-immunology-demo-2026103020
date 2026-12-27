@@ -13,6 +13,9 @@ library(dplyr)
 
 # 1. Set input path
 data_dir <- "data/raw/filtered_feature_bc_matrix"
+if (!dir.exists(data_dir)) {
+  stop("Input directory not found: ", data_dir)
+}
 
 # 2. Read 10X matrix
 counts <- Read10X(data.dir = data_dir)
@@ -34,6 +37,7 @@ seu[["percent.mt"]] <- PercentageFeatureSet(
 )
 
 # 5. Save raw Seurat object
+dir.create("results/objects", recursive = TRUE, showWarnings = FALSE)
 saveRDS(
   seu,
   file = "results/objects/01_raw_seurat_object.rds"

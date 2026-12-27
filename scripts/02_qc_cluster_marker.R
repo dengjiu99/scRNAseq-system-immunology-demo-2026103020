@@ -19,7 +19,18 @@ library(dplyr)
 library(ggplot2)
 library(patchwork)
 
+# Use a fixed seed so PCA, clustering and UMAP are reproducible.
+set.seed(123)
+
+# Create output directories if they do not already exist.
+dir.create("figures/figure1", recursive = TRUE, showWarnings = FALSE)
+dir.create("results/tables", recursive = TRUE, showWarnings = FALSE)
+dir.create("results/objects", recursive = TRUE, showWarnings = FALSE)
+
 # 1. Load raw Seurat object
+if (!file.exists("results/objects/01_raw_seurat_object.rds")) {
+  stop("Run scripts/01_create_seurat_object.R before this script.")
+}
 seu <- readRDS("results/objects/01_raw_seurat_object.rds")
 
 # 2. QC visualization before filtering
